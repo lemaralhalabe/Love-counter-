@@ -1,85 +1,91 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عدّاد أيامنا</title>
+    <title>Love Counter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body {
             margin: 0;
             padding: 0;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            height: 100vh;
-            background-color: #000000; /* خلفية سوداء */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #ffffff;
-            position: relative;
-            overflow: hidden;
-        }
-        .container {
-            text-align: center;
-            padding: 20px;
-            width: 100%;
-        }
-        .counter {
-            display: flex;
-            flex-wrap: wrap;
             justify-content: center;
+            min-height: 100vh;
+            background-color: #0d0d0d; /* أسود داكن جداً */
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* خلفية القلوب المرسومة */
+        .heart-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 30 C50 30, 20 0, 10 20 C0 40, 30 60, 50 80 C70 60, 100 40, 90 20 C80 0, 50 30, 50 30 Z' fill='none' stroke='%23222222' stroke-width='2'/%3E%3C/svg%3E");
+            background-size: 150px 150px;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        .header {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            letter-spacing: 0.5px;
+        }
+
+        .counter-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
             gap: 15px;
-            margin-top: 20px;
         }
-        .box {
-            background: transparent;
-            padding: 10px;
-            min-width: 60px;
+
+        .time-block {
+            font-size: 26px;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.1);
         }
-        .box span {
-            display: block;
-            font-size: 36px;
-            font-weight: bold;
-            color: #ffffff; /* أرقام بيضاء */
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-        }
-        .box p {
-            margin: 5px 0 0;
-            font-size: 14px;
-            color: #aaaaaa;
-        }
+
         .message {
             margin-top: 40px;
-            font-size: 16px;
-            color: #ffffff;
-            font-style: italic;
-            opacity: 0.8;
-            line-height: 1.6;
+            font-size: 15px;
+            color: #cccccc;
+            letter-spacing: 0.5px;
         }
+
         .footer {
             position: absolute;
-            bottom: 15px;
-            left: 15px; /* التوقيع على اليسار */
+            bottom: 20px;
+            left: 20px;
             font-size: 11px;
-            color: #666666;
+            color: #555555;
             font-family: monospace;
+            letter-spacing: 0.5px;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="counter" id="counter">
-            <div class="box"><span id="years">0</span><p>سنوات</p></div>
-            <div class="box"><span id="months">0</span><p>أشهر</p></div>
-            <div class="box"><span id="days">0</span><p>أيام</p></div>
-            <div class="box"><span id="hours">0</span><p>ساعات</p></div>
-            <div class="box"><span id="minutes">0</span><p>دقائق</p></div>
-            <div class="box"><span id="seconds">0</span><p>ثواني</p></div>
-        </div>
-        <div class="message">
-            With every heartbeat...every second...<br>my love for you grows.
-        </div>
+    <div class="heart-bg"></div>
+
+    <div class="header">♥ Love Counter ♥</div>
+
+    <div class="counter-container" id="counter">
+        <div class="time-block" id="years">0 year</div>
+        <div class="time-block" id="months">0 months</div>
+        <div class="time-block" id="days">0 day</div>
+        <div class="time-block" id="hours">0 hours</div>
+        <div class="time-block" id="minutes">0 minutes</div>
+        <div class="time-block" id="seconds">0 seconds</div>
     </div>
+
+    <div class="message">more second... more love ❤️</div>
 
     <div class="footer">creator: lemar alhalabe</div>
 
@@ -92,17 +98,15 @@
             let difference = now - startDate;
 
             if (difference < 0) {
-                // في حال كان التاريخ في المستقبل، نعرض أصفاراً
-                document.getElementById("years").innerText = 0;
-                document.getElementById("months").innerText = 0;
-                document.getElementById("days").innerText = 0;
-                document.getElementById("hours").innerText = 0;
-                document.getElementById("minutes").innerText = 0;
-                document.getElementById("seconds").innerText = 0;
+                document.getElementById("years").innerText = "0 year";
+                document.getElementById("months").innerText = "0 months";
+                document.getElementById("days").innerText = "0 day";
+                document.getElementById("hours").innerText = "0 hours";
+                document.getElementById("minutes").innerText = "0 minutes";
+                document.getElementById("seconds").innerText = "0 seconds";
                 return;
             }
 
-            // حساب السنوات والأشهر والأيام بدقة
             let start = new Date(startDate);
             let current = new Date(now);
             
@@ -113,36 +117,25 @@
             let minutes = current.getMinutes() - start.getMinutes();
             let seconds = current.getSeconds() - start.getSeconds();
 
-            if (seconds < 0) {
-                minutes--;
-                seconds += 60;
-            }
-            if (minutes < 0) {
-                hours--;
-                minutes += 60;
-            }
-            if (hours < 0) {
-                days--;
-                hours += 24;
-            }
+            if (seconds < 0) { minutes--; seconds += 60; }
+            if (minutes < 0) { hours--; minutes += 60; }
+            if (hours < 0) { days--; hours += 24; }
             if (days < 0) {
                 months--;
-                // الحصول على عدد أيام الشهر السابق
                 let prevMonth = new Date(current.getFullYear(), current.getMonth(), 0);
                 days += prevMonth.getDate();
             }
-            if (months < 0) {
-                years--;
-                months += 12;
-            }
+            if (months < 0) { years--; months += 12; }
 
-            // عرض الأرقام
-            document.getElementById("years").innerText = years;
-            document.getElementById("months").innerText = months;
-            document.getElementById("days").innerText = days;
-            document.getElementById("hours").innerText = hours;
-            document.getElementById("minutes").innerText = minutes;
-            document.getElementById("seconds").innerText = seconds;
+            // دالة لإضافة حرف (s) للجمع في اللغة الإنجليزية
+            const plural = (num, singular, plural) => num === 1 ? singular : plural;
+
+            document.getElementById("years").innerText = `${years} ${plural(years, 'year', 'years')}`;
+            document.getElementById("months").innerText = `${months} ${plural(months, 'month', 'months')}`;
+            document.getElementById("days").innerText = `${days} ${plural(days, 'day', 'days')}`;
+            document.getElementById("hours").innerText = `${hours} ${plural(hours, 'hour', 'hours')}`;
+            document.getElementById("minutes").innerText = `${minutes} ${plural(minutes, 'minute', 'minutes')}`;
+            document.getElementById("seconds").innerText = `${seconds} ${plural(seconds, 'second', 'seconds')}`;
         }
 
         setInterval(updateCounter, 1000);
